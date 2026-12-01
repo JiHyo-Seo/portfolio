@@ -1,13 +1,13 @@
 import React from 'react';
-import { CAPABILITIES, PROFILE_DATA } from '../data/resumeData';
+import { CAPABILITIES } from '../data/resumeData';
 
 export const ProfileBento: React.FC = () => {
   return (
     <section id="introduce" className="py-10 sm:py-12">
       <div className="max-w-[920px] mx-auto px-5 sm:px-6">
         {/* Section Header */}
-        <div className="pb-2.5 mb-6 border-b border-[#18181B]">
-          <h2 className="text-[13px] font-bold tracking-[0.08em] uppercase text-[#18181B]">
+        <div className="pb-2.5 mb-6 border-b border-[#1B72BD]">
+          <h2 className="text-[13px] font-bold tracking-[0.08em] uppercase text-[#1B72BD]">
             INTRODUCE
           </h2>
         </div>
@@ -15,49 +15,80 @@ export const ProfileBento: React.FC = () => {
         {/* Left-Right Resume Grid: Label Column + Scannable Prose */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-9">
           <div className="md:col-span-3">
-            <div className="text-[13px] font-semibold text-[#18181B]">소개 및 강점</div>
-            <div className="text-xs text-[#71717A] mt-1 font-mono-tabular">
-              {PROFILE_DATA.department} · {PROFILE_DATA.position}
-            </div>
+            <div className="text-[13px] font-semibold text-[#292928]">소개 및 강점</div>
           </div>
 
-          <div className="md:col-span-9 space-y-4 text-[14.5px] leading-[1.78] text-[#27272A]">
+          <div className="md:col-span-9 space-y-4 text-[14.5px] leading-[1.78] text-[#3B3B38]">
             <p>
-              블루웨이브 개발 1팀에서 <strong className="font-semibold text-[#18181B]">5년(2021.11 ~ 2026.10)</strong>간 백엔드 엔지니어로 재직하며 대규모 기업 사이트 리뉴얼, 자사 공통 플랫폼(CMS · 멤버십), 모빌리티 하이브리드 앱 백엔드까지 총 9개의 프로덕션 프로젝트를 완수했습니다.
+              <strong className="font-semibold text-[#1B72BD]">약 5년간</strong> 다양한 SI 프로젝트에서 백엔드 개발을 해왔습니다. 고객사의 요구사항을 분석하고, 비즈니스 로직 설계부터 데이터 처리, API 연동까지 서비스 구현에 필요한 전반적인 업무를 경험했습니다. 또한 소규모 프로젝트의 리더 역할을 맡아 업무 범위와 일정을 조율하고, 개발 진행 상황을 관리하며 프로젝트가 원활하게 진행될 수 있도록 이끈 경험이 있습니다.
             </p>
             <p>
-              단순 기능 구현에 그치지 않고 <strong className="font-semibold text-[#18181B]">JWT · Spring Security 기반 인증 표준</strong>을 정립하고, <strong className="font-semibold text-[#18181B]">AOP 기반 traceId 로그 추적 체계</strong>를 도입해 운영 환경의 장애 추적성과 안정성을 높였습니다. 삼성카드, Cloudflare CDN, 캐치테이블, 현대오일뱅크 파킹스루, 인터파크 비즈마켓 등 다양한 외부 API 연동을 높은 기여도(80~100%)로 이끌었습니다.
+              회원 및 인증, 포인트·쿠폰, CMS 등 다양한 비즈니스 영역의 기능을 개발했습니다. <strong className="font-semibold text-[#292928]">Java와 Spring Boot</strong>를 기반으로 비즈니스 요구사항에 따른 기능 구현과 외부 서비스 API 연동을 경험했으며, 특히 <strong className="font-semibold text-[#292928]">AOP와 MDC를 활용한 공통 로그 추적 체계</strong>를 구축하는 등 서비스의 유지보수성과 운영 효율성을 고려한 개발을 지향해 왔습니다.
             </p>
             <p>
-              또한 Thymeleaf 기반 SSR부터 Vue.js SPA 및 하이브리드 모바일 앱(PUSH, PASS 본인인증)까지 프론트엔드·모바일 직군과의 긴밀한 API 계약 설계를 통해 서비스 전체 주기를 끝까지 책임집니다.
+              개발은 단순히 요구사항을 구현하는 데 그치지 않고, 문제의 본질과 서비스의 목적을 정확하게 이해하며 더 나은 해결 방법을 찾아가는 과정이라고 생각합니다. 단순한 기능 구현이나 기술 습득에 머무르지 않고, 데이터의 정합성, 코드의 유지보수성, 서비스의 확장성까지 고려하며 끊임없이 고민하고 성장하는 개발자가 되고자 합니다.
             </p>
           </div>
         </div>
 
-        {/* 4 Core Strength Cards (Clean Bordered Resume Grid, zero clutter) */}
+        {/* 4 Core Strength Cards (Warm Greige, Cobalt Blue, Dark Charcoal alternating harmony from reference) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {CAPABILITIES.map((cap) => (
-            <div
-              key={cap.id}
-              className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-4 flex flex-col justify-between"
-            >
-              <div>
-                <div className="text-[11px] font-mono-tabular text-[#71717A] mb-1">
-                  {cap.index}
+          {CAPABILITIES.map((cap, idx) => {
+            const isBlue = idx === 1;
+            const isDark = idx === 3;
+            return (
+              <div
+                key={cap.id}
+                className={`rounded-xl p-4 flex flex-col justify-between border ${
+                  isBlue
+                    ? 'bg-[#1B72BD] border-[#1B72BD] text-[#FFFFFF]'
+                    : isDark
+                    ? 'bg-[#2C2C2A] border-[#2C2C2A] text-[#FAF9F2]'
+                    : 'bg-[#ECEAE0] border-[#D8D6CC] text-[#292928]'
+                }`}
+              >
+                <div>
+                  <div
+                    className={`text-[11px] font-mono-tabular mb-1 ${
+                      isBlue
+                        ? 'text-white/75'
+                        : isDark
+                        ? 'text-[#329CE0]'
+                        : 'text-[#1B72BD]'
+                    }`}
+                  >
+                    {cap.index}
+                  </div>
+                  <h3 className="text-[14px] font-bold leading-snug mb-2">
+                    {cap.title}
+                  </h3>
+                  <p
+                    className={`text-[12.5px] leading-[1.6] mb-3 ${
+                      isBlue
+                        ? 'text-white/90'
+                        : isDark
+                        ? 'text-[#FAF9F2]/80'
+                        : 'text-[#5A5955]'
+                    }`}
+                  >
+                    {cap.description}
+                  </p>
                 </div>
-                <h3 className="text-[14px] font-bold text-[#18181B] leading-snug mb-2">
-                  {cap.title}
-                </h3>
-                <p className="text-[12.5px] leading-[1.6] text-[#52525B] mb-3">
-                  {cap.description}
-                </p>
-              </div>
 
-              <div className="pt-2.5 border-t border-[#E4E4E7] text-[11.5px] text-[#3F3F46] leading-relaxed">
-                {cap.highlights.join(' · ')}
+                <div
+                  className={`pt-2.5 border-t text-[11.5px] leading-relaxed ${
+                    isBlue
+                      ? 'border-white/20 text-white/90'
+                      : isDark
+                      ? 'border-white/15 text-[#FAF9F2]/80'
+                      : 'border-[#D8D6CC] text-[#3B3B38]'
+                  }`}
+                >
+                  {cap.highlights.join(' · ')}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

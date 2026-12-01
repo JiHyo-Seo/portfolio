@@ -21,7 +21,7 @@ export default function App() {
   }, [contactOpen]);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#18181B]">
+    <div className="min-h-screen bg-[#FAF9F2] text-[#292928]">
       <Navbar onOpenContact={() => setContactOpen(true)} />
       <main>
         <HeroSection onOpenContact={() => setContactOpen(true)} />

@@ -8,9 +8,9 @@ interface FooterSectionProps {
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) => {
   return (
-    <footer className="py-12 border-t border-[#E4E4E7] mt-8">
-      <div className="max-w-[920px] mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#71717A]">
-        <div className="font-mono-tabular">
+    <footer className="py-12 border-t border-[#D8D6CC] bg-[#ECEAE0]/45 mt-8">
+      <div className="max-w-[920px] mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#5A5955]">
+        <div className="font-mono-tabular text-[#292928]">
           © 2026 {PROFILE_DATA.nameKo} ({PROFILE_DATA.nameEn}) · Backend Engineer
         </div>
 
@@ -18,7 +18,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
           <button
             type="button"
             onClick={onOpenContact}
-            className="hover:text-[#18181B] transition-colors cursor-pointer"
+            className="hover:text-[#1B72BD] transition-colors cursor-pointer"
           >
             이력 요약 복사
           </button>
@@ -26,25 +26,25 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
           <button
             type="button"
             onClick={() => window.print()}
-            className="hover:text-[#18181B] transition-colors cursor-pointer"
+            className="hover:text-[#1B72BD] transition-colors cursor-pointer"
           >
             PDF 인쇄
           </button>
           <span aria-hidden="true">·</span>
-          <a href="#top" className="hover:text-[#18181B] transition-colors">
+          <a href="#top" className="hover:text-[#1B72BD] transition-colors">
             맨 위로 ↑
           </a>
         </div>
       </div>
 
-      {/* Subtle Floating Print / Top Utility Buttons (Matching bottom-right icons in reference) */}
+      {/* Floating Print / Top Utility Buttons */}
       <div className="fixed bottom-5 right-5 z-30 hidden sm:flex flex-col gap-2 no-print">
         <button
           type="button"
           onClick={() => window.print()}
           title="PDF 인쇄 / 저장"
           aria-label="포트폴리오 PDF 인쇄"
-          className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] shadow-sm flex items-center justify-center text-[#52525B] hover:text-[#18181B] hover:border-[#18181B]/30 transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full bg-[#2C2C2A] text-[#FAF9F2] shadow-sm flex items-center justify-center hover:bg-[#1B72BD] transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
         </button>
@@ -52,7 +52,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
           href="#top"
           title="맨 위로 이동"
           aria-label="페이지 맨 위로 이동"
-          className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] shadow-sm flex items-center justify-center text-[#52525B] hover:text-[#18181B] hover:border-[#18181B]/30 transition-colors"
+          className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#D8D6CC] shadow-sm flex items-center justify-center text-[#292928] hover:text-[#1B72BD] hover:border-[#1B72BD] transition-colors"
         >
           <ArrowUp className="w-4 h-4" />
         </a>
@@ -85,36 +85,36 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18181B]/50 backdrop-blur-xs no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#292928]/50 backdrop-blur-xs no-print"
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] p-6 shadow-xl"
+        className="w-full max-w-lg rounded-xl bg-[#FAF9F2] border border-[#D8D6CC] p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#D8D6CC]">
           <div>
-            <div className="text-[11px] font-mono-tabular tracking-wider text-[#71717A] mb-1">
+            <div className="text-[11px] font-mono-tabular tracking-wider text-[#1B72BD] mb-1">
               RESUME SUMMARY
             </div>
-            <h3 id="contact-modal-title" className="text-lg font-bold text-[#18181B]">
+            <h3 id="contact-modal-title" className="text-lg font-bold text-[#292928]">
               서지효 · 백엔드 개발자 이력 요약
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1 rounded-md border border-[#E4E4E7] text-xs font-medium text-[#18181B] hover:bg-[#F4F4F5] cursor-pointer"
+            className="px-3 py-1 rounded-md bg-[#FFFFFF] border border-[#D8D6CC] text-xs font-medium text-[#292928] hover:bg-[#ECEAE0] cursor-pointer"
           >
             닫기
           </button>
         </div>
 
         <div className="py-5 space-y-4">
-          <div className="rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] p-4 text-xs leading-relaxed text-[#3F3F46] whitespace-pre-line font-mono-tabular">
+          <div className="rounded-lg bg-[#FFFFFF] border border-[#D8D6CC] p-4 text-xs leading-relaxed text-[#3B3B38] whitespace-pre-line font-mono-tabular">
             {summaryText}
           </div>
 
@@ -122,7 +122,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#18181B] text-[#FFFFFF] text-xs font-medium hover:bg-[#27272A] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1B72BD] text-[#FFFFFF] text-xs font-medium hover:bg-[#329CE0] transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? '이력 요약 복사 완료' : '이력 요약 클립보드 복사'}</span>
@@ -133,7 +133,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 onClose();
                 setTimeout(() => window.print(), 150);
               }}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#E4E4E7] text-[#18181B] text-xs font-medium hover:bg-[#F4F4F5] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2C2C2A] text-[#FAF9F2] text-xs font-medium hover:bg-[#3F3F3C] transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>포트폴리오 PDF 인쇄</span>

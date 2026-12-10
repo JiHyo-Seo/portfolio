@@ -31,11 +31,11 @@ export const ProfileBento: React.FC = () => {
           </div>
         </div>
 
-        {/* 4 Core Strength Cards (Warm Greige, Cobalt Blue, Dark Charcoal alternating harmony from reference) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {/* 3 Core Strength Cards (Warm Greige, Cobalt Blue, Dark Charcoal harmony from reference) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {CAPABILITIES.map((cap, idx) => {
             const isBlue = idx === 1;
-            const isDark = idx === 3;
+            const isDark = idx === 2;
             return (
               <div
                 key={cap.id}

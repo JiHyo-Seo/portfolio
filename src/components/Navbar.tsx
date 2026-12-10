@@ -7,19 +7,16 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: '소개', href: '#introduce' },
-  { label: '경력', href: '#experience' },
   { label: '프로젝트', href: '#projects' },
   { label: '보유역량', href: '#skills' },
-  { label: '자격 · Q&A', href: '#certification' },
+  { label: '자격증', href: '#certification' },
 ];
 
 const TOC_ITEMS = [
   { id: 'introduce', label: 'INTRODUCE' },
-  { id: 'experience', label: 'EXPERIENCE' },
   { id: 'projects', label: 'PROJECT' },
   { id: 'skills', label: 'SKILL' },
   { id: 'certification', label: 'CERTIFICATION' },
-  { id: 'faq', label: 'Q&A' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {

@@ -4,7 +4,7 @@ import { SKILL_GROUPS } from '../data/resumeData';
 export const SkillsInventorySection: React.FC = () => {
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
 
-  const totalSkillsCount = SKILL_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+  const totalSkillsCount = SKILL_GROUPS.reduce((acc, g) => acc + g.skills.length, 0);
 
   const visibleGroups =
     selectedGroup === 'all'
@@ -58,7 +58,7 @@ export const SkillsInventorySection: React.FC = () => {
                     : 'text-[#5A5955] hover:text-[#292928]'
                 }`}
               >
-                {group.label} ({group.items.length})
+                {group.label} ({group.skills.length})
               </button>
             );
           })}
@@ -72,52 +72,42 @@ export const SkillsInventorySection: React.FC = () => {
               className="py-5 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start"
             >
               {/* Left Category Column */}
-              <div className="md:col-span-3 pt-1">
-                <div className="text-[13.5px] font-semibold text-[#292928]">
-                  {group.label}
-                </div>
-                <div className="text-[11px] font-mono-tabular text-[#1B72BD] mt-0.5">
+              <div className="md:col-span-4 pt-1">
+                <div className="text-[13.5px] font-bold font-mono-tabular tracking-[0.02em] text-[#1B72BD]">
                   {group.enLabel}
+                </div>
+                <div className="text-[12.5px] font-medium text-[#5A5955] mt-0.5">
+                  {group.label}
                 </div>
               </div>
 
-              {/* Right Skills Grid */}
-              <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {group.items.map((skill) => (
-                  <div
-                    key={skill.id}
-                    className="rounded-xl border border-[#D8D6CC] bg-[#FFFFFF] p-3.5 flex flex-col justify-between hover:border-[#329CE0] transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-[13.5px] font-semibold text-[#292928]">
-                          {skill.name}
-                        </span>
-                        {skill.proficiency !== undefined ? (
-                          <span className="font-mono-tabular text-[11.5px] font-semibold text-[#1B72BD]">
-                            {skill.proficiency}%
-                          </span>
-                        ) : (
-                          <span className="font-mono-tabular text-[11px] text-[#5A5955]">
-                            실무 적용
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[12px] leading-[1.45] text-[#5A5955] mb-2.5">
-                        {skill.note}
-                      </p>
-                    </div>
+              {/* Right Skills + Bullet Summary Card */}
+              <div className="md:col-span-8 rounded-xl border border-[#D8D6CC] bg-[#FFFFFF] p-4 sm:p-5">
+                <div className="flex flex-wrap gap-1.5 pb-3.5 mb-3.5 border-b border-[#ECEAE0]">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center rounded-md bg-[#FAF9F2] border border-[#D8D6CC] px-2.5 py-1 text-[12.5px] font-semibold text-[#292928]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
 
-                    {skill.proficiency !== undefined && (
-                      <div className="h-1.5 w-full rounded-full bg-[#ECEAE0] overflow-hidden">
-                        <div
-                          className="h-full bg-[#329CE0] rounded-full"
-                          style={{ width: `${skill.proficiency}%` }}
-                        />
-                      </div>
-                    )}
-                  </div>
-                ))}
+                <ul className="space-y-1.5">
+                  {group.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex items-start gap-2.5 text-[13.5px] leading-[1.6] text-[#3B3B38]"
+                    >
+                      <span
+                        className="mt-[8px] w-1.5 h-1.5 rounded-full bg-[#1B72BD] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}

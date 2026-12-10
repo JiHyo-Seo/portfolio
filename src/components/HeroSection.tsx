@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, Building2, Copy, Check, Printer } from 'lucide-react';
-import { CLIENT_PARTNERS, PROFILE_DATA } from '../data/resumeData';
+import { PROFILE_DATA } from '../data/resumeData';
 
 interface HeroSectionProps {
   onOpenContact?: () => void;
@@ -10,7 +10,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
   const [copied, setCopied] = React.useState(false);
 
   const handleCopySummary = async () => {
-    const text = `서지효 (Seo Ji-hyo) | Backend Engineer | ${PROFILE_DATA.company} ${PROFILE_DATA.department} ${PROFILE_DATA.position} (${PROFILE_DATA.totalCareerSpan})`;
+    const text = '서지효 (Seo Ji-hyo) | Backend Engineer | IT 근무경력 (2021.11.01 ~ 2026.10.31 (5년))';
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -91,53 +91,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </div>
         </div>
 
-        {/* Cobalt Blue Notice Banner (Inspired by reference blue section) */}
-        <div className="rounded-xl bg-[#1B72BD] text-[#FFFFFF] px-5 py-4 text-[13.5px] leading-relaxed mb-8 shadow-xs">
-          2021년 11월 입사 이후 5년간 엔터프라이즈 웹 서비스, 외부 API 연동(삼성카드 · Cloudflare · 캐치테이블 · 파킹스루), 인증 보안(JWT · Spring Security) 및 AOP 로그 추적 체계를 설계해온 백엔드 개발자입니다.
-        </div>
-
-        {/* 3-Column Clean KPI Summary Strip */}
-        <div className="grid grid-cols-3 gap-4 py-6 border-y border-[#D8D6CC] text-center">
-          <div>
-            <div className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#1B72BD] font-mono-tabular leading-none mb-1.5">
-              5년
-            </div>
-            <div className="text-[11.5px] sm:text-xs text-[#5A5955]">
-              IT 근무경력 (2021.11 ~ 2026.10)
-            </div>
-          </div>
-          <div className="border-x border-[#D8D6CC]">
-            <div className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#292928] font-mono-tabular leading-none mb-1.5">
-              9건
-            </div>
-            <div className="text-[11.5px] sm:text-xs text-[#5A5955]">
-              수행 프로젝트 완료
-            </div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#1B72BD] font-mono-tabular leading-none mb-1.5">
-              90%
-            </div>
-            <div className="text-[11.5px] sm:text-xs text-[#5A5955]">
-              핵심 API · AOP 로그 기여도
-            </div>
-          </div>
-        </div>
-
-        {/* Quiet Partner Client List */}
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12px] text-[#5A5955]">
-          <span className="font-semibold text-[#292928]">주요 협업 고객사:</span>
-          {CLIENT_PARTNERS.map((partner, idx) => (
-            <React.Fragment key={partner.name}>
-              <span>{partner.name}</span>
-              {idx < CLIENT_PARTNERS.length - 1 && (
-                <span className="text-[#C7C4B8]" aria-hidden="true">
-                  ·
-                </span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
       </div>
     </section>
   );

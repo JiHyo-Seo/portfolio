@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProfileBento } from './components/ProfileBento';
-import { TimelineSection } from './components/TimelineSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsInventorySection } from './components/SkillsInventorySection';
 import { MetricsAndFaqSection } from './components/MetricsAndFaqSection';
@@ -26,7 +25,6 @@ export default function App() {
       <main>
         <HeroSection onOpenContact={() => setContactOpen(true)} />
         <ProfileBento />
-        <TimelineSection />
         <ProjectsSection />
         <SkillsInventorySection />
         <MetricsAndFaqSection />

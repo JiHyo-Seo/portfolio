@@ -49,20 +49,13 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface SkillItem {
-  id: string;
-  name: string;
-  category: string;
-  proficiency?: number; // percentage reflected from the visual progress bars (0-100)
-  code: string;
-  note: string;
-}
-
 export interface SkillGroup {
   id: string;
+  index: string;
   label: string;
   enLabel: string;
-  items: SkillItem[];
+  skills: string[];
+  details: string[];
 }
 
 export const PROFILE_DATA = {
@@ -100,44 +93,34 @@ export const CLIENT_PARTNERS = [
 
 export const CAPABILITIES: CapabilityItem[] = [
   {
-    id: 'auth-security',
+    id: 'si-delivery-leading',
     index: '01',
-    title: '인증 및 보안 아키텍처',
-    subtitle: 'JWT · Spring Security · PASS 본인인증',
+    title: 'SI Delivery & Project Leading',
+    subtitle: '요구사항 분석 · 로직 설계 · 일정 조율',
     description:
-      '다수의 엔터프라이즈 웹·모바일 서비스에서 JWT 토큰 기반 무상태 인증과 Spring Security 접근 제어, PASS 본인인증을 일관된 보안 표준으로 설계했습니다.',
-    highlights: ['JWT 토큰 인증 설계', 'Spring Security 권한 제어', 'PASS 본인인증 연동', '쿠키 기반 행동 추적'],
-    projectsRef: '신라호텔 · 현대 오일뱅크 EV&U · BW_Cms · HL 만도 카믈리에',
+      '약 5년간 다양한 SI 프로젝트의 요구사항 분석부터 로직 설계, API 연동, 일정 조율과 리딩까지 완수',
+    highlights: ['Requirement Analysis', 'API Integration', 'Project Leading'],
+    projectsRef: '다양한 SI 프로젝트 수행 및 리딩',
   },
   {
-    id: 'external-api',
+    id: 'domain-observability',
     index: '02',
-    title: '외부 API & 커머스 연동',
-    subtitle: '삼성카드 · Cloudflare · 캐치테이블 · 파킹스루',
+    title: 'Domain Logic & Observability',
+    subtitle: 'Java · Spring Boot · AOP & MDC',
     description:
-      '금융, 미디어, 모빌리티, 식음 예약 등 이기종 외부 플랫폼 API를 안정적으로 통합했습니다. 회원·카드 가입/탈회, CDN 동영상 업로드, 포인트/예약 정합성을 보장합니다.',
-    highlights: ['삼성카드 회원/카드 API', 'Cloudflare CDN 동영상', '캐치테이블 식음 예약', '파킹스루 & 인터파크 ASP'],
-    projectsRef: '신라호텔 · 조선호텔앤리조트 · 인터파크 복지몰 · 현대 오일뱅크',
+      'Java · Spring Boot 기반 회원·포인트·CMS 구현과 AOP · MDC 공통 로그 추적 체계로 운영 효율 극대화',
+    highlights: ['Spring Boot', 'Business Domain', 'AOP & MDC Logging'],
+    projectsRef: '핵심 비즈니스 로직 & 공통 로그 체계',
   },
   {
-    id: 'observability-cms',
+    id: 'engineering-mindset',
     index: '03',
-    title: '관측성 & 공통 플랫폼 설계',
-    subtitle: 'AOP traceId · Batch · Interceptor · CMS',
+    title: 'Problem-Solving Engineering',
+    subtitle: '데이터 정합성 · 유지보수성 · 확장성',
     description:
-      'AOP 기반 traceId 분산 로그 추적 체계를 구축해 장애 원인 분석 속도를 높였으며, 제휴사·쿠폰·휴면회원 배치 및 멀티 사이트 CMS 핵심 모듈을 직접 개발했습니다.',
-    highlights: ['AOP traceId 로그 추적', '휴면회원 배치 스케줄링', '제휴사/쿠폰 엔진 100%', 'CMS 컨텐츠 노출 관리'],
-    projectsRef: 'BW_Cms · BW_Membership · 신라호텔',
-  },
-  {
-    id: 'fullstack-bridge',
-    index: '04',
-    title: '프론트엔드 브릿지 & 앱 연동',
-    subtitle: 'REST API · Vue.js · Thymeleaf · Hybrid App',
-    description:
-      'Spring Boot 백엔드와 Vue.js SPA, Thymeleaf SSR, 하이브리드 모바일 앱(PUSH/로그인) 간의 데이터 계약과 API 인터페이스를 빈틈없이 연결합니다.',
-    highlights: ['Vue.js REST API 연동', '하이브리드 앱 PUSH 연동', 'Thymeleaf SSR 화면 구현', '프로그램 신청/상품 풀스택'],
-    projectsRef: '남양유업 · HL 만도 카믈리에 · 제주패스 · 현대 오일뱅크',
+      '문제의 본질과 서비스 목적을 이해하며 데이터 정합성, 유지보수성, 확장성을 함께 고민하는 개발 지향',
+    highlights: ['Data Integrity', 'Maintainability', 'Scalability'],
+    projectsRef: '정합성 · 유지보수성 · 확장성 지향',
   },
 ];
 
@@ -492,66 +475,63 @@ export const ENGINEERING_FAQS: FaqItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'language',
+    index: '01',
     label: '언어',
-    enLabel: 'LANGUAGES',
-    items: [
-      { id: 'java', name: 'Java', category: '언어', proficiency: 60, code: 'JV', note: '주력 백엔드 객체지향 설계 및 실무 5년' },
-      { id: 'javascript', name: 'JavaScript', category: '언어', proficiency: 60, code: 'JS', note: 'ES6+ 비동기 통신 및 웹 인터페이스 제어' },
+    enLabel: '01. LANGUAGE',
+    skills: ['Java', 'JavaScript'],
+    details: [
+      'Java 기반 비즈니스 로직 및 API 개발',
+      'JavaScript 기반 웹 화면 기능 구현',
     ],
   },
   {
     id: 'backend',
+    index: '02',
     label: '백엔드',
-    enLabel: 'BACKEND',
-    items: [
-      { id: 'spring-boot', name: 'Spring Boot', category: '백엔드', proficiency: 60, code: 'SB', note: 'REST API · Batch · Interceptor · AOP 아키텍처' },
-      { id: 'jpa', name: 'JPA', category: '백엔드', proficiency: 30, code: 'JP', note: '엔티티 매핑 및 객체 지향 데이터 영속화' },
-      { id: 'spring-security', name: 'Spring Security', category: '백엔드', proficiency: 30, code: 'SS', note: '필터 체인 기반 인증·인가 및 접근 제어' },
-    ],
-  },
-  {
-    id: 'frontend',
-    label: '프론트엔드',
-    enLabel: 'FRONTEND',
-    items: [
-      { id: 'jsp', name: 'JSP', category: '프론트엔드', proficiency: 60, code: 'JSP', note: '레거시 및 엔터프라이즈 서버 사이드 템플릿' },
-      { id: 'jquery', name: 'jQuery', category: '프론트엔드', proficiency: 60, code: 'JQ', note: 'DOM 제어 및 AJAX 비동기 화면 연동' },
-      { id: 'html', name: 'HTML', category: '프론트엔드', proficiency: 50, code: 'HT', note: '시맨틱 웹 마크업 및 구조화' },
-      { id: 'thymeleaf', name: 'Thymeleaf', category: '프론트엔드', proficiency: 50, code: 'TL', note: 'Spring 기반 SSR 화면 및 관리자 CRUD 구현' },
-      { id: 'vuejs', name: 'Vue.js', category: '프론트엔드', proficiency: 35, code: 'VU', note: '컴포넌트 기반 SPA 및 REST API 연동' },
-      { id: 'css', name: 'CSS', category: '프론트엔드', proficiency: 40, code: 'CS', note: '반응형 레이아웃 및 스타일링' },
-      { id: 'react', name: 'React', category: '프론트엔드', proficiency: 20, code: 'RE', note: '컴포넌트 상태 관리 및 UI 구현 이해' },
+    enLabel: '02. BACKEND',
+    skills: ['Spring Boot', 'Spring Security', 'JPA', 'AOP', 'WebClient'],
+    details: [
+      'Spring Boot 기반 백엔드 API 및 비즈니스 로직 개발',
+      'Spring Security 및 JWT 기반 인증·인가 구현',
+      'AOP·MDC 기반 공통 로그 추적 구조 개발',
+      'WebClient 기반 외부 API 연동',
     ],
   },
   {
     id: 'database',
+    index: '03',
     label: 'DB / 캐시',
-    enLabel: 'DATABASE & CACHE',
-    items: [
-      { id: 'mysql', name: 'MySQL', category: 'DB / 캐시', proficiency: 60, code: 'MY', note: '관계형 스키마 설계 및 인덱스·쿼리 튜닝' },
-      { id: 'mariadb', name: 'Maria DB', category: 'DB / 캐시', proficiency: 60, code: 'MD', note: '엔터프라이즈 웹 서비스 운영 DB 관리' },
-      { id: 'mssql', name: 'Microsoft SQL Server', category: 'DB / 캐시', proficiency: 60, code: 'MS', note: '대규모 기업 프로젝트 MSSQL 쿼리 및 프로시저' },
-      { id: 'oracle', name: 'ORACLE', category: 'DB / 캐시', proficiency: 60, code: 'OR', note: '엔터프라이즈 RDBMS 트랜잭션 및 SQL 처리' },
-      { id: 'redis', name: 'Redis', category: 'DB / 캐시', proficiency: 15, code: 'RD', note: '인메모리 캐싱 및 토큰·세션 관리 기초' },
+    enLabel: '03. DATABASE & CACHE',
+    skills: ['MySQL', 'Oracle', 'MariaDB', 'Microsoft SQL Server', 'Redis'],
+    details: [
+      '관계형 데이터베이스 기반 데이터 처리 및 조회',
+      '서비스 비즈니스 로직에 따른 데이터 관리',
+    ],
+  },
+  {
+    id: 'frontend',
+    index: '04',
+    label: '프론트엔드',
+    enLabel: '04. FRONTEND',
+    skills: ['JSP', 'jQuery', 'HTML', 'CSS', 'Thymeleaf', 'Vue.js', 'React'],
+    details: [
+      'JSP, Thymeleaf 기반 웹 화면 개발',
+      'jQuery를 활용한 화면 기능 구현',
+      'Vue.js 프로젝트 연동 및 개발 경험',
+      'React 기초 학습 및 일부 화면 수정',
     ],
   },
   {
     id: 'vcs',
-    label: '형상관리',
-    enLabel: 'VERSION CONTROL & CI',
-    items: [
-      { id: 'jenkins', name: 'Jenkins', category: '형상관리', code: 'JK', note: '빌드 및 배포 파이프라인 운영' },
-      { id: 'github', name: 'GitHub', category: '형상관리', code: 'GH', note: '원격 저장소 협업 및 코드 리뷰' },
-      { id: 'git', name: 'Git', category: '형상관리', code: 'GT', note: '브랜치 전략 및 분산 버전 관리' },
-      { id: 'svn', name: 'SVN', category: '형상관리', code: 'SV', note: '중앙 집중형 형상 관리 환경 협업' },
-    ],
-  },
-  {
-    id: 'etc',
-    label: '기타',
-    enLabel: 'SECURITY & AUTH',
-    items: [
-      { id: 'jwt', name: 'JWT', category: '기타', proficiency: 30, code: 'JWT', note: '토큰 기반 무상태 인증 및 하이브리드 앱 로그인' },
+    index: '05',
+    label: '형상관리 · CI/CD',
+    enLabel: '05. VERSION CONTROL & CI/CD',
+    skills: ['Git', 'GitHub', 'SVN', 'Jenkins'],
+    details: [
+      'Git 브랜치 전략 및 Merge 수행',
+      'Merge Conflict 해결 및 소스 코드 협업',
+      'GitHub 및 SVN 기반 형상관리',
+      'Jenkins 기존 빌드·배포 파이프라인 활용',
     ],
   },
 ];

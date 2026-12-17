@@ -19,9 +19,6 @@ export const SkillsInventorySection: React.FC = () => {
           <h2 className="text-[13px] font-bold tracking-[0.08em] uppercase text-[#1B72BD]">
             SKILL
           </h2>
-          <span className="text-xs font-mono-tabular text-[#5A5955]">
-            총 {totalSkillsCount}개 실무 기술
-          </span>
         </div>
 
         {/* Category Filter Tabs */}

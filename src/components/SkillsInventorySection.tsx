@@ -26,7 +26,7 @@ export const SkillsInventorySection: React.FC = () => {
 
         {/* Category Filter Tabs */}
         <div
-          className="flex flex-wrap items-center gap-1 p-1 bg-[#ECEAE0] rounded-lg border border-[#D8D6CC] mb-7 w-fit"
+          className="flex flex-wrap items-center gap-1 p-1 bg-[#ECEAE0] rounded-lg border border-[#D8D6CC] mb-7 w-fit no-print"
           role="tablist"
           aria-label="보유 역량 카테고리 필터"
         >
@@ -69,6 +69,7 @@ export const SkillsInventorySection: React.FC = () => {
           {visibleGroups.map((group) => (
             <div
               key={group.id}
+              data-pdf-skill-row
               className="py-5 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start"
             >
               {/* Left Category Column */}
@@ -81,33 +82,35 @@ export const SkillsInventorySection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Skills + Bullet Summary Card */}
-              <div className="md:col-span-8 rounded-xl border border-[#D8D6CC] bg-[#FFFFFF] p-4 sm:p-5">
-                <div className="flex flex-wrap gap-1.5 pb-3.5 mb-3.5 border-b border-[#ECEAE0]">
+              {/* Right Skills List */}
+              <div className="md:col-span-8">
+                <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center rounded-md bg-[#FAF9F2] border border-[#D8D6CC] px-2.5 py-1 text-[12.5px] font-semibold text-[#292928]"
+                      className="inline-flex items-center rounded-md bg-[#FFFFFF] border border-[#D8D6CC] px-3 py-1.5 text-[13px] font-semibold text-[#292928]"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
 
-                <ul className="space-y-1.5">
-                  {group.details.map((detail) => (
-                    <li
-                      key={detail}
-                      className="flex items-start gap-2.5 text-[13.5px] leading-[1.6] text-[#3B3B38]"
-                    >
-                      <span
-                        className="mt-[8px] w-1.5 h-1.5 rounded-full bg-[#1B72BD] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
+                {group.details.length > 0 && (
+                  <ul className="mt-3 space-y-1.5">
+                    {group.details.map((detail) => (
+                      <li
+                        key={detail}
+                        className="flex items-start gap-2.5 text-[13px] leading-[1.6] text-[#3B3B38]"
+                      >
+                        <span
+                          className="mt-[8px] w-1.5 h-1.5 rounded-full bg-[#1B72BD] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           ))}

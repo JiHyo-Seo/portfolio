@@ -1,12 +1,25 @@
 import React from 'react';
-import { Printer, ArrowUp, Check, Copy } from 'lucide-react';
+import { ArrowUp, Check, Copy, Download, Loader2 } from 'lucide-react';
 import { PROFILE_DATA } from '../data/resumeData';
+import { exportPortfolioPdf } from '../utils/exportPdf';
 
 interface FooterSectionProps {
   onOpenContact: () => void;
 }
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) => {
+  const [exporting, setExporting] = React.useState(false);
+
+  const handleDownloadPdf = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      await exportPortfolioPdf();
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <footer className="py-12 border-t border-[#D8D6CC] bg-[#ECEAE0]/45 mt-8">
       <div className="max-w-[920px] mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#5A5955]">
@@ -25,10 +38,11 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
           <span aria-hidden="true">·</span>
           <button
             type="button"
-            onClick={() => window.print()}
-            className="hover:text-[#1B72BD] transition-colors cursor-pointer"
+            onClick={handleDownloadPdf}
+            disabled={exporting}
+            className="hover:text-[#1B72BD] transition-colors cursor-pointer disabled:opacity-60"
           >
-            PDF 인쇄
+            {exporting ? 'PDF 생성 중...' : 'PDF 저장'}
           </button>
           <span aria-hidden="true">·</span>
           <a href="#top" className="hover:text-[#1B72BD] transition-colors">
@@ -41,12 +55,13 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
       <div className="fixed bottom-5 right-5 z-30 hidden sm:flex flex-col gap-2 no-print">
         <button
           type="button"
-          onClick={() => window.print()}
-          title="PDF 인쇄 / 저장"
-          aria-label="포트폴리오 PDF 인쇄"
-          className="w-9 h-9 rounded-full bg-[#2C2C2A] text-[#FAF9F2] shadow-sm flex items-center justify-center hover:bg-[#1B72BD] transition-colors cursor-pointer"
+          onClick={handleDownloadPdf}
+          disabled={exporting}
+          title="PDF 파일 저장"
+          aria-label="포트폴리오 PDF 파일 저장"
+          className="w-9 h-9 rounded-full bg-[#2C2C2A] text-[#FAF9F2] shadow-sm flex items-center justify-center hover:bg-[#1B72BD] transition-colors cursor-pointer disabled:opacity-60"
         >
-          <Printer className="w-4 h-4" />
+          {exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
         </button>
         <a
           href="#top"
@@ -68,10 +83,12 @@ interface ContactModalProps {
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = React.useState(false);
+  const [exporting, setExporting] = React.useState(false);
+  const [exported, setExported] = React.useState(false);
 
   if (!isOpen) return null;
 
-  const summaryText = `[서지효 백엔드 개발자 이력 요약]\n- 성명/생년월일: 서지효 (1996.03.23)\n- 소속/직위: 블루웨이브 개발 1팀 대리 (중급 기술등급)\n- 경력: 2021.11.01 ~ 2026.10.31 (IT 근무경력 5년)\n- 자격증: 정보처리기사 (2025.06.13)\n- 핵심기술: JAVA, SpringBoot, SpringSecurity, JWT, JPA, AOP(traceId), SQL, Thymeleaf, Vue.js\n- 주요 프로젝트: 신라호텔, 남양유업, BW_Cms, 현대 오일뱅크 EV&U, BW_Membership, HL 만도 카믈리에, 조선호텔 캐치테이블, 인터파크 복지몰, 제주패스`;
+  const summaryText = `[서지효 백엔드 개발자 이력 요약]\n- 성명: 서지효 (Seo Ji-hyo)\n- 직무: Backend Engineer\n- 경력: 2021.11.01 ~ 2026.10.31 (IT 근무경력 5년)\n- 자격증: 정보처리기사 (2025.06.13)\n- 핵심기술: Java, JavaScript, SQL, Spring Boot, Spring Security, JPA, JWT, AOP, WebClient\n- 주요 프로젝트: 신라호텔, 남양유업, BW_Cms, 현대 오일뱅크 EV&U, BW_Membership, HL 만도 카믈리에, 조선호텔 캐치테이블, 인터파크 복지몰, 제주패스`;
 
   const handleCopySummary = async () => {
     try {
@@ -80,6 +97,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const handleDownloadPdf = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      await exportPortfolioPdf();
+      setExported(true);
+      setTimeout(() => setExported(false), 2500);
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -122,21 +151,25 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1B72BD] text-[#FFFFFF] text-xs font-medium hover:bg-[#329CE0] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#D8D6CC] text-[#292928] text-xs font-medium hover:bg-[#ECEAE0] transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? '이력 요약 복사 완료' : '이력 요약 클립보드 복사'}</span>
+              {copied ? <Check className="w-3.5 h-3.5 text-[#1B72BD]" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? '복사 완료' : '요약 복사'}</span>
             </button>
             <button
               type="button"
-              onClick={() => {
-                onClose();
-                setTimeout(() => window.print(), 150);
-              }}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2C2C2A] text-[#FAF9F2] text-xs font-medium hover:bg-[#3F3F3C] transition-colors cursor-pointer"
+              onClick={handleDownloadPdf}
+              disabled={exporting}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#1B72BD] text-[#FFFFFF] text-xs font-medium hover:bg-[#329CE0] transition-colors cursor-pointer disabled:opacity-60"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>포트폴리오 PDF 인쇄</span>
+              {exporting ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : exported ? (
+                <Check className="w-3.5 h-3.5" />
+              ) : (
+                <Download className="w-3.5 h-3.5" />
+              )}
+              <span>{exporting ? '생성 중...' : exported ? '저장 완료' : 'PDF 파일 저장'}</span>
             </button>
           </div>
         </div>

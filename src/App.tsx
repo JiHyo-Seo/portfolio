@@ -21,7 +21,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F2] text-[#292928]">
-      <Navbar onOpenContact={() => setContactOpen(true)} />
+      <Navbar />
       <main>
         <HeroSection onOpenContact={() => setContactOpen(true)} />
         <ProfileBento />

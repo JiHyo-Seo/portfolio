@@ -39,7 +39,7 @@ export const ProjectsSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-            className="inline-flex items-center gap-1.5 text-xs font-mono-tabular font-medium text-[#5A5955] hover:text-[#1B72BD] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-mono-tabular font-medium text-[#5A5955] hover:text-[#1B72BD] transition-colors cursor-pointer no-print"
             aria-label="수행기간 정렬 순서 전환"
           >
             <span>수행기간 ({sortOrder === 'asc' ? '오름차순 ↑' : '내림차순 ↓'})</span>
@@ -49,7 +49,7 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Category Filter Tabs */}
         <div
-          className="flex flex-wrap items-center gap-1.5 p-1 bg-[#ECEAE0] rounded-lg border border-[#D8D6CC] mb-8 w-fit"
+          className="flex flex-wrap items-center gap-1.5 p-1 bg-[#ECEAE0] rounded-lg border border-[#D8D6CC] mb-8 w-fit no-print"
           role="tablist"
           aria-label="프로젝트 카테고리 필터"
         >

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Building2, Copy, Check, Printer } from 'lucide-react';
+import { Award, Building2, Copy, Check, Download } from 'lucide-react';
 import { PROFILE_DATA } from '../data/resumeData';
 
 interface HeroSectionProps {
@@ -81,11 +81,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
               </span>
               <button
                 type="button"
-                onClick={() => (onOpenContact ? onOpenContact() : window.print())}
+                onClick={onOpenContact}
                 className="inline-flex items-center gap-1.5 text-[#5A5955] hover:text-[#292928] font-medium cursor-pointer"
               >
-                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>이력서 PDF 인쇄 / 전체 요약</span>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>PDF 저장 / 전체 요약</span>
               </button>
             </div>
           </div>

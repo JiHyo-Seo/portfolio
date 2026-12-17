@@ -25,16 +25,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
       <div className="max-w-[920px] mx-auto px-5 sm:px-6">
         {/* Top Profile Header Block */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
-          {/* Cobalt Blue Monogram Avatar matching reference image */}
-          <div
-            className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-[#1B72BD] text-[#FFFFFF] flex items-center justify-center shrink-0 border-2 border-[#329CE0]/40 shadow-xs"
-            aria-hidden="true"
-          >
-            <span className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-              SJ
-            </span>
-          </div>
-
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-baseline gap-2.5 mb-1">
               <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#292928]">

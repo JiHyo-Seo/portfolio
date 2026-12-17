@@ -10,6 +10,19 @@ interface PrintableBlock {
   isContainer: boolean;
 }
 
+interface LinkBox {
+  url: string;
+  xRatio: number;
+  yRatio: number;
+  wRatio: number;
+  hRatio: number;
+}
+
+interface RenderedBlock {
+  canvas: HTMLCanvasElement;
+  links: LinkBox[];
+}
+
 function createCaptureStage(): HTMLDivElement {
   const stage = document.createElement('div');
   stage.setAttribute('aria-hidden', 'true');
@@ -70,11 +83,47 @@ function prepareBlockClone(block: PrintableBlock): HTMLElement {
   return clone;
 }
 
+function collectBlockLinks(
+  clone: HTMLElement,
+  cloneRect: DOMRect,
+  captureWidth: number,
+  captureHeight: number
+): LinkBox[] {
+  const links: LinkBox[] = [];
+  const anchors = clone.querySelectorAll<HTMLAnchorElement>('a[href]');
+
+  anchors.forEach((anchor) => {
+    const href = anchor.getAttribute('href')?.trim();
+    if (!href || !/^https?:\/\//i.test(href)) return;
+
+    const anchorRect = anchor.getBoundingClientRect();
+    if (anchorRect.width <= 0 || anchorRect.height <= 0) return;
+
+    const pad = 2;
+    const relX = Math.max(0, anchorRect.left - cloneRect.left - pad);
+    const relY = Math.max(0, anchorRect.top - cloneRect.top - pad);
+    const relW = Math.min(captureWidth - relX, anchorRect.width + pad * 2);
+    const relH = Math.min(captureHeight - relY, anchorRect.height + pad * 2);
+
+    if (relW <= 0 || relH <= 0) return;
+
+    links.push({
+      url: href,
+      xRatio: relX / captureWidth,
+      yRatio: relY / captureHeight,
+      wRatio: relW / captureWidth,
+      hRatio: relH / captureHeight,
+    });
+  });
+
+  return links;
+}
+
 async function renderBlockToCanvas(
   block: PrintableBlock,
   stage: HTMLDivElement,
   fontEmbedCSS: string | null
-): Promise<HTMLCanvasElement> {
+): Promise<RenderedBlock> {
   const clone = prepareBlockClone(block);
   stage.replaceChildren(clone);
 
@@ -90,6 +139,8 @@ async function renderBlockToCanvas(
     Math.ceil(clone.scrollHeight)
   );
 
+  const links = collectBlockLinks(clone, rect, captureWidth, captureHeight);
+
   const options = {
     pixelRatio: 2,
     width: captureWidth,
@@ -104,11 +155,14 @@ async function renderBlockToCanvas(
     },
   };
 
+  let canvas: HTMLCanvasElement;
   try {
-    return await toCanvas(clone, options);
+    canvas = await toCanvas(clone, options);
   } catch {
-    return await toCanvas(clone, { ...options, fontEmbedCSS: undefined, skipFonts: true });
+    canvas = await toCanvas(clone, { ...options, fontEmbedCSS: undefined, skipFonts: true });
   }
+
+  return { canvas, links };
 }
 
 function collectPrintableBlocks(): PrintableBlock[] {
@@ -183,7 +237,7 @@ export async function exportPortfolioPdf(): Promise<void> {
     let cursorY = marginY;
 
     for (const block of blocks) {
-      const canvas = await renderBlockToCanvas(block, stage, fontEmbedCSS);
+      const { canvas, links } = await renderBlockToCanvas(block, stage, fontEmbedCSS);
       if (canvas.width === 0 || canvas.height === 0) continue;
 
       const imgHeightMm = (canvas.height * contentWidth) / canvas.width;
@@ -194,17 +248,31 @@ export async function exportPortfolioPdf(): Promise<void> {
         cursorY = marginY;
       }
 
+      let drawX = marginX;
+      const drawY = cursorY;
+      let drawWidth = contentWidth;
+      let drawHeight = imgHeightMm;
+
       if (imgHeightMm > maxY - marginY) {
         const scale = (maxY - marginY) / imgHeightMm;
-        const scaledWidth = contentWidth * scale;
-        const scaledHeight = imgHeightMm * scale;
-        const centeredX = marginX + (contentWidth - scaledWidth) / 2;
-        pdf.addImage(imgData, 'PNG', centeredX, cursorY, scaledWidth, scaledHeight, undefined, 'FAST');
-        cursorY += scaledHeight + blockGapMm;
-      } else {
-        pdf.addImage(imgData, 'PNG', marginX, cursorY, contentWidth, imgHeightMm, undefined, 'FAST');
-        cursorY += imgHeightMm + blockGapMm;
+        drawWidth = contentWidth * scale;
+        drawHeight = imgHeightMm * scale;
+        drawX = marginX + (contentWidth - drawWidth) / 2;
       }
+
+      pdf.addImage(imgData, 'PNG', drawX, drawY, drawWidth, drawHeight, undefined, 'FAST');
+
+      for (const link of links) {
+        pdf.link(
+          drawX + link.xRatio * drawWidth,
+          drawY + link.yRatio * drawHeight,
+          link.wRatio * drawWidth,
+          link.hRatio * drawHeight,
+          { url: link.url }
+        );
+      }
+
+      cursorY += drawHeight + blockGapMm;
     }
 
     pdf.save(PDF_FILENAME);

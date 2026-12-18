@@ -2,6 +2,7 @@ import { getFontEmbedCSS, toCanvas } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
 const PDF_FILENAME = '서지효_백엔드개발자_포트폴리오.pdf';
+const PORTFOLIO_URL = 'https://portfolio-rho-silk-jihyo.vercel.app/';
 const CAPTURE_STAGE_WIDTH = 880;
 const STAGE_PAD_X = 6;
 
@@ -47,6 +48,38 @@ function prepareBlockClone(block: PrintableBlock): HTMLElement {
   const clone = element.cloneNode(true) as HTMLElement;
 
   clone.querySelectorAll('.no-print').forEach((node) => node.remove());
+
+  if (element.closest('section#top')) {
+    const heroContent = clone.querySelector<HTMLElement>('.flex-1') ?? clone;
+    const portfolioRow = document.createElement('div');
+    portfolioRow.style.cssText = [
+      'margin-top: 10px',
+      'display: flex',
+      'flex-wrap: wrap',
+      'align-items: center',
+      'gap: 8px',
+      'font-size: 12.5px',
+      'line-height: 1.5',
+    ].join(';');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = '웹 포트폴리오';
+    labelSpan.style.cssText = 'color: #5A5955; font-weight: 600;';
+
+    const urlAnchor = document.createElement('a');
+    urlAnchor.href = PORTFOLIO_URL;
+    urlAnchor.textContent = `${PORTFOLIO_URL} ↗`;
+    urlAnchor.style.cssText = [
+      'color: #1B72BD',
+      "font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+      'font-weight: 600',
+      'text-decoration: underline',
+      'text-underline-offset: 3px',
+    ].join(';');
+
+    portfolioRow.append(labelSpan, urlAnchor);
+    heroContent.appendChild(portfolioRow);
+  }
 
   if (isContainer) {
     clone.classList.remove('max-w-[920px]', 'mx-auto', 'px-5', 'sm:px-6');
@@ -273,6 +306,25 @@ export async function exportPortfolioPdf(): Promise<void> {
       }
 
       cursorY += drawHeight + blockGapMm;
+    }
+
+    const totalPages = pdf.getNumberOfPages();
+    const footerY = pageHeight - 7;
+    for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+      pdf.setPage(pageNum);
+      pdf.setDrawColor(216, 214, 204);
+      pdf.setLineWidth(0.2);
+      pdf.line(marginX, footerY - 4.5, pageWidth - marginX, footerY - 4.5);
+
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8);
+      pdf.setTextColor(27, 114, 189);
+      pdf.text(PORTFOLIO_URL, marginX, footerY);
+      const urlWidth = pdf.getTextWidth(PORTFOLIO_URL);
+      pdf.link(marginX, footerY - 3.5, urlWidth, 5, { url: PORTFOLIO_URL });
+
+      pdf.setTextColor(122, 120, 114);
+      pdf.text(`${pageNum} / ${totalPages}`, pageWidth - marginX, footerY, { align: 'right' });
     }
 
     pdf.save(PDF_FILENAME);
